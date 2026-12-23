@@ -6,12 +6,21 @@ const styles=source('src/style.css').replace(/FILE\(([\w.]+)\)/g,(_,name)=>encod
 const images=Object.fromEntries(['bw','pl','bt','sd','bxo','bxc'].map(key=>[key,'data:image/webp;base64,'+encode(key+'.webp')]));
 const script=['data','paint','app','viewer'].map(name=>source('src/'+name+'.js')).join('\n');
 new Function(script);
-const page=source('src/page.html.in')
+const markup=source('src/page.html.in');
+const logo=markup.match(/<svg viewBox="0 0 146 76"[\s\S]*?<\/svg>/)[0];
+const template=markup.replace('<!--INTRO-->',()=>source('src/intro.html').replace('<!--LOGO-->',logo))
  .replace('/*CSS*/',()=>styles)
  .replace('/*JS*/',()=>script)
- .replace('/*IMAGES*/',()=>JSON.stringify(images))
- .replace('/*THREE*/',()=>encode('three.module.min.js'))
  .replace('<!--LICENSE-->',()=>'<!-- Three.js\n'+source('assets/three-LICENSE.txt')+'-->');
+const page=template
+ .replace('/*IMAGES*/',()=>JSON.stringify(images))
+ .replace('/*THREE*/',()=>encode('three.module.min.js'));
+const urls=Object.fromEntries(Object.keys(images).map(k=>[k,'assets/fast/'+k+'.webp']));
+const preload=Object.values(urls).map(url=>'<link rel="preload" as="image" href="'+url+'">').join('\n');
+const online=template.replace('/*IMAGES*/',()=>JSON.stringify(urls)).replace('/*THREE*/','')
+ .replace('<head>',`<head><script>if(location.protocol==='file:')location.replace('./poke-builder.html')</script>`)
+ .replace('<style>',preload+'\n<style>');
+writeFileSync(__dirname+'/index.html',online);
 // Both HTML files can be opened directly or shared on their own.
 for (const path of ['poke-builder.html', 'src/page.html']) {
   writeFileSync(__dirname+'/'+path,page);

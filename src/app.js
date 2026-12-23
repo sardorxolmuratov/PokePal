@@ -249,9 +249,11 @@ document.addEventListener('click',e=>{
  else openViewer(+el.dataset.view);
 });
 async function init(){
- translate();await loadImages();shops();update();document.body.classList.add('ready');
+ translate();await loadImages();shops();update();
+ await document.fonts.ready;
+ document.body.classList.add('ready');splash.done();
 }
-init().catch(err=>{console.error(err);toast('Rasmlarni yuklab bo‘lmadi|Could not load assets')});
+init().catch(err=>{console.error(err);splash.error()});
 
 function openMix(){
  const parts=[];let cooked=false,running=false;

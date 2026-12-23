@@ -8,6 +8,8 @@ Open `poke-builder.html` or `src/page.html` in a modern browser. Both files incl
 
 ## Edit and rebuild
 
+Vercel serves `index.html` with the smaller images in `assets/fast/`. The Three.js module loads when the viewer opens. Edit `src/intro.html` to customize the loading animation. Run `node build.cjs` to regenerate the online and offline pages.
+
 Edit `src/page.html.in`, the CSS and JavaScript in `src/`, or the artwork in `assets/`. Run `node build.cjs` from the project root to regenerate both standalone HTML files.
 
 ## Browser checks

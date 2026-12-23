@@ -75,9 +75,10 @@ const hasFavorite=()=>favorites.findIndex(b=>key(b)===key(state));
 const createCanvas=(w,h=w)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
 const art={},cuts=new Map();
 function loadImages(){
+ let loaded=0;
  return Promise.all(Object.entries(images).map(([name,url])=>{
   const im=art[name]=new Image();
-  im.src=url;return im.decode();
+  im.src=url;return im.decode().then(()=>splash.progress(++loaded));
  }));
 }
 function crop(sheet,box){

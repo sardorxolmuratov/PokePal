@@ -234,7 +234,8 @@ async function openViewer(idx){
  html($('#viewChoices'),names.map((s,j)=>'<button class="'+(j===idx?'on':'')+'" data-view="'+j+'">'+tr(s)+'</button>').join(''));
  html(orbit,'<div id="loading">'+tr('Yuklanmoqda…|Loading…')+'</div>');
  try{
-  if(!load3D)load3D=import('data:text/javascript;base64,'+$('#three').textContent.trim());
+  const embedded=$('#three').textContent.trim();
+  if(!load3D)load3D=import(embedded?'data:text/javascript;base64,'+embedded:'./assets/three.module.min.js');
   T=await load3D;
   if(id!==version||!viewer.open)return;
   if(!renderer){

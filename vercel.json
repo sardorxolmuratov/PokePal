@@ -1,5 +1,5 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "/poke-builder.html" }
+    { "source": "/", "destination": "/index.html" }
   ]
 }

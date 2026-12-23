@@ -1,0 +1,122 @@
+<div id="splash" role="status" aria-live="polite">
+ <div class="welcome">
+  <div class="brandIntro"><!--LOGO--></div>
+  <canvas width="720" height="640" aria-hidden="true"></canvas>
+  <div class="meter"><div></div></div>
+  <p>Yuklanmoqda…</p>
+  <button hidden onclick="location.reload()">Qayta urinish</button>
+ </div>
+</div>
+<style>
+#splash{position:fixed;inset:0;display:grid;place-items:center;z-index:100;background:#fffaef;color:#006965;text-align:center;transition:opacity .28s}
+#splash.out{pointer-events:none;opacity:0}
+#splash .welcome{width:min(92vw,70dvh,415px)}
+.brandIntro svg{width:36%;display:block;margin:auto}
+#splash canvas{display:block;width:100%;margin:-2% auto 3%}
+.meter{width:54%;height:7px;background:#f5e5d7;margin:auto;border-radius:8px;overflow:hidden}
+.meter div{height:100%;width:100%;background:#ff675d;border-radius:8px;transform:scaleX(.04);transform-origin:left;transition:transform .22s}
+#splash p{font-size:16px;margin:13px auto 0}
+#splash button[hidden]{display:none}
+#splash button{background:#006965;color:white;border-radius:30px;margin-top:12px;padding:12px 18px}
+@media(prefers-reduced-motion:reduce){#splash{transition:none}}
+</style>
+<script>
+const splash=(()=>{
+ const root=document.querySelector('#splash'),label=root.querySelector('p'),bar=root.querySelector('.meter div');
+ const c=root.querySelector('canvas').getContext('2d'),tau=Math.PI*2;
+ const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let frame,english=false;
+ try{english=JSON.parse(localStorage.getItem('pp-build-3'))?.lang===1}catch{}
+ if(english)label.textContent='Loading…';
+ function oval(x,y,w,h,color){
+  c.beginPath();c.ellipse(x,y,w,h,0,0,tau);c.fillStyle=color;c.fill()
+ }
+ function shade(x,y,X,Y,colors){
+  const g=c.createLinearGradient(x,y,X,Y);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g
+ }
+ // Rotate each diced piece about two axes, then paint its faces from back to front.
+ function cube(angle,salmon){
+  const colors=salmon?['#d84222','#ff7041','#ffae73']:['#ea8608','#ffb415','#ffe068'];
+  const a=Math.cos(angle),b=Math.sin(angle),d=Math.cos(angle*.6),e=Math.sin(angle*.6);
+  const points=Array.from({length:8},(_,i)=>{
+   const x=i&1?12:-12,y=i&2?12:-12,z=i&4?12:-12,r=z*a-x*b;
+   return [x*a+z*b,y*d-r*e,y*e+r*d]
+  });
+  const faces=[[0,1,3,2],[4,5,7,6],[0,4,6,2],[1,5,7,3],[0,1,5,4],[2,3,7,6]];
+  const depth=f=>f.reduce((s,k)=>s+points[k][2],0);
+  faces.sort((f,g)=>depth(f)-depth(g)).slice(3).forEach((f,j)=>{
+   c.beginPath();for(const k of f)c.lineTo(points[k][0],points[k][1]);c.closePath();
+   c.fillStyle=shade(-8,-11,9,13,[colors[Math.min(2,j+1)],colors[j],colors[Math.max(0,j-1)]]);
+   c.strokeStyle=colors[j];c.lineJoin='round';c.lineWidth=2;c.fill();c.stroke();
+   if(salmon&&j>0){
+    const [x,y]=points[f[0]],[u,v]=points[f[1]],[m,n]=points[f[2]],[r,s]=points[f[3]];
+    c.strokeStyle='#ffdfb5';c.lineWidth=1.6;c.beginPath();
+    c.moveTo((x+u)/2,(y+v)/2);c.lineTo(.3*r+.7*m,.3*s+.7*n);c.stroke()
+   }
+  })
+ }
+ function piece(i,a){
+  if(i===0||i===2)return cube(a,i===0);
+  c.rotate(a);
+  if(i===1){
+   oval(0,0,16,10,shade(-4,-10,5,11,['#e4f672','#91be26','#477514']));
+   oval(-4,-5,5,1.4,'#ffffff9f')
+  }else{
+   c.scale(1,.34+.66*Math.abs(Math.cos(a)));oval(0,3,17,17,'#1b6c38');oval(0,0,17,17,'#4e9e38');oval(0,0,14,14,'#cbef88');
+   for(let k=0;k<6;k++){c.rotate(tau/6);oval(7,0,3,1.7,'#fff6cb')}
+  }
+ }
+ function draw(t){
+  c.setTransform(2,0,0,2,360,0);c.clearRect(-180,0,360,320);
+  const phase=t/410,hit=Math.sin(Math.min(1,(phase%1)*2.6)*Math.PI);
+  oval(0,179,132,123,'#ffe5ce');
+  oval(0,291,86+hit*5,11,'#a74d2725');oval(0,288,66,7,'#853a2830');
+  c.save();c.translate(0,184+hit*5);c.rotate(.032*Math.sin(phase*Math.PI));c.scale(1+.035*hit,1-.05*hit);
+  oval(0,0,100,38,'#fffbef');oval(0,0,94,32,shade(0,-35,0,24,['#d8b899','#fff4d9']));
+  oval(0,10,84,21,'#fffbee');
+  for(let j=0;j<7;j++){
+   c.save();c.translate((j-3)*21,8-Math.sin(j*2)*7);piece(j%4,j*.77);c.restore()
+  }
+  for(let j=0;j<3;j++){
+   const k=Math.floor(phase)+j+1,p=1-(k-phase)*.38;
+   if(p<0)continue;
+   c.save();c.globalAlpha=Math.min(1,p*7);
+   c.translate(Math.sin(k*2.3)*(89-54*p),-164+173*p*p);c.rotate(k+p*3);
+   piece(k%4,k+p*4);c.restore()
+  }
+  c.beginPath();c.moveTo(-100,0);c.bezierCurveTo(-98,50,98,50,100,0);
+  c.lineTo(82,80);c.bezierCurveTo(77,114,-77,114,-82,80);c.closePath();
+  c.fillStyle=shade(-97,0,97,0,['#dc4f44','#ff9182','#ff7063','#df443d']);c.fill();
+  c.save();c.clip();
+  for(let j=0;j<4;j++){
+   c.beginPath();
+   for(let x=-100;x<=100;x++)c.lineTo(x,87+j*6-x*x*.0028+1.8*Math.sin(x*.17));
+   c.strokeStyle=j%2?'#006965':'#fff7de';c.lineWidth=7;c.stroke()
+  }
+  c.restore();
+  c.fillStyle='#005d5f';c.textAlign='center';c.font='25px Lilita, sans-serif';c.fillText('POKE PAL',0,68,120);
+  c.beginPath();c.ellipse(0,0,98,35,0,0,Math.PI);c.lineWidth=5;c.strokeStyle='#fff9e9';c.stroke();
+  c.restore();
+  for(const sign of [-1,1]){
+   c.save();c.translate(sign*119,158+sign*15);c.scale(sign,1);
+   c.strokeStyle='#ff675d';c.lineWidth=5;c.lineCap='round';
+   for(let i=0;i<3;i++){c.rotate(-.55);c.beginPath();c.moveTo(9,0);c.lineTo(18+hit*7,0);c.stroke()}
+   c.restore()
+  }
+ }
+ const start=performance.now();
+ function animate(now){draw(now-start+166);if(motion)frame=requestAnimationFrame(animate)}
+ animate(start);
+ return {
+  progress(n){bar.style.transform='scaleX('+n/7+')'},
+  done(){
+   bar.style.transform='scaleX(1)';root.classList.add('out');
+   setTimeout(()=>{cancelAnimationFrame(frame);root.remove()},motion?300:0)
+  },
+  error(){
+   cancelAnimationFrame(frame);label.textContent=english?'Could not load assets':'Rasmlar yuklanmadi';
+   const b=root.querySelector('button');b.hidden=false;if(english)b.textContent='Retry'
+  }
+ }
+})();
+</script>
