@@ -1,6 +1,19 @@
 // The same order supplies the WebGL model, receipt thumbnails and 2D fallback.
 function flatModel(idx){
  if(idx===0)return paintBowl(createCanvas(440,522),state,{finish:true});
+ // The two packaging images are only needed for receipts and the 2D viewer.
+ const sheet=idx===2?'bxc':'bxo';
+ if(!art[sheet]){
+  const placeholder=createCanvas(990,idx===2?674:701),ctx=placeholder.getContext('2d');
+  ctx.drawImage(boxArt(true),35,40,920,598);
+  loadSheet(sheet).then(()=>{
+   if(!placeholder.isConnected)return;
+   const picture=flatModel(idx);
+   ctx.clearRect(0,0,placeholder.width,placeholder.height);
+   ctx.drawImage(picture,0,0,placeholder.width,placeholder.height);
+  }).catch(()=>{/* Keep the locally drawn packaging if the image is unavailable. */});
+  return placeholder
+ }
  if(idx===2)return thumb(crop('bxc',[245,134,1903,1264]),990);
  const cv=createCanvas(1624,1150),c=cv.getContext('2d');
  const box=crop('bxo',[257,139,1881,1218]);

@@ -1,120 +1,196 @@
+<style>
+#splash{
+ position:fixed;inset:0;isolation:isolate;display:grid;grid-template-columns:100%;place-items:center;overflow:hidden;
+ color:#fff9de;touch-action:manipulation;z-index:100;
+ background:radial-gradient(ellipse 60% 63% at 49% 45%,#8aefd1 0%,#2bd1b7 38%,#00ac9d 67%,#008e89 96%,#007777 125%);
+}
+body:has(#splash:not(.out))>:is(header,main,footer){visibility:hidden}
+#splash::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,#003e4969)}
+#splash .ripple{position:absolute;bottom:-3%;left:0;height:43%;width:100%;opacity:.1;mask-image:linear-gradient(transparent,#000)}
+#splash .palm{position:absolute;pointer-events:none;color:#004c4f;width:max(42vw,45vh);top:-5%;left:-5%;opacity:.34;filter:blur(5px);transform-origin:0 0;animation:sway 8s ease-in-out infinite alternate;overflow:visible}
+#splash .palm.east{left:auto;top:auto;bottom:-11%;right:-7%;opacity:.29;transform-origin:center;rotate:180deg;animation-delay:-5s}
+#splash .light{position:absolute;inset:0;background:linear-gradient(127deg,transparent 15%,#e1ffd309 18%,transparent 26%,#e1ffd319 31%,#e1ffd308 38%,transparent 40%,#e1ffd311 44%,transparent 52%);pointer-events:none}
+#splash .near{position:absolute;pointer-events:none;filter:blur(7px);animation:drift 5s ease-in-out infinite alternate;will-change:transform}
+#splash .bean{
+ left:10%;bottom:20%;width:min(9vw,16vh);aspect-ratio:1.45;border-radius:45% 55% 62% 38%/53% 51% 49% 47%;rotate:-38deg;
+ background:radial-gradient(ellipse at 44% 21%,#fcffca,#c7e638 12%,#8cb71e 42%,#466b04 78%,#30550d 95%);
+ box-shadow:inset -5px 7px 13px #cafa38, inset 14px -11px 19px #364d0e;
+}
+#splash .spring{
+ right:12%;top:19%;width:min(7.4vw,13vh);aspect-ratio:1.15;rotate:48deg;
+ border-radius:50%;border:.86em solid #abdb38;box-shadow:0 .9em #4d9210,inset 0 .8em #46780b;animation-delay:-3s;
+}
+@keyframes drift{to{transform:translate3d(1.8vw,-6vh,0) rotate(42deg)}}
+@media(max-aspect-ratio:7/6){#splash .near{display:none}}
+@media(min-aspect-ratio:7/6) and (max-aspect-ratio:1.52){#splash .bean{left:4%}#splash .spring{right:5%}}
+@keyframes sway{to{transform:rotate(6deg)}}
+#splash .product{
+ position:relative;width:min(86dvh,143vw);aspect-ratio:1;margin-top:-12dvh;flex:none;
+}
+#splash .product canvas,#splash .still,#splash .marks{
+ width:100%;height:100%;position:absolute;inset:0;pointer-events:none
+}
+#splash canvas{opacity:0}
+#splash canvas.painted{opacity:1}
+#splash canvas.painted+.still{opacity:0}
+#splash .still{background:center/contain no-repeat url('POSTER');animation:resting 3s ease-in-out infinite alternate}
+@keyframes resting{to{transform:translateY(-1.3%)}}
+#splash .cast{
+ position:absolute;left:23%;top:89%;width:54%;height:10%;
+ background:radial-gradient(ellipse closest-side,#0045469e,#00595b44 59%,transparent);
+ transform:rotate(-3deg);animation:breath 3s ease-in-out infinite alternate;
+}
+@keyframes breath{to{opacity:.72;transform:scale(.86) rotate(-3deg)}}
+#splash .marks{fill:#fff7ce;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+#splash .marks path{transform-box:fill-box;transform-origin:center;animation:glint 2s ease-in-out alternate infinite}
+#splash .marks path:nth-child(2n){animation-delay:-1.4s}
+@keyframes glint{to{transform:rotate(-9deg) scale(.84);opacity:.65}}
+#splash .readout{
+ position:absolute;bottom:max(7.3dvh,env(safe-area-inset-bottom));width:clamp(260px,min(69vw,42dvh),415px);
+ display:grid;gap:17px;color:#fffae8;
+}
+#splash .progressText{display:flex;justify-content:space-between;align-items:center;font:520 clamp(17px,2.3dvh,22px)/1.2 Fredoka,system-ui}
+#splash .progressText b{font-weight:600;font-variant-numeric:tabular-nums}
+#splash .track{height:6px;background:#005a585c;border-radius:20px;box-shadow:0 1px #82fce84d}
+#splash .fill{height:100%;background:#fff7d6;border-radius:20px;transform-origin:left;transform:scaleX(.03)}
+#splash .fish{position:absolute;width:36px;height:28px;bottom:-11px;left:-17px;overflow:visible;filter:drop-shadow(0 2px 2px #00766f5e)}
+#splash .fish path:first-child{animation:fin .42s ease-in-out alternate infinite;transform-origin:12px 12px}
+@keyframes fin{to{transform:scaleX(.72) rotate(-10deg)}}
+#splash button[hidden]{display:none}
+#splash button{padding:12px 22px;border-radius:40px;background:#fff9e4;color:#005d5b;justify-self:center}
+#splash.out{pointer-events:none;animation:away .42s cubic-bezier(.66,0,.19,1) both}
+#splash.out .product{transition:transform .35s cubic-bezier(.2,.8,.23,1);transform:translateY(-6%) scale(.94)}
+#splash.out .readout{transition:opacity .17s ease-out;opacity:0}
+@keyframes away{from{clip-path:ellipse(145% 146% at 50% -32%)}to{clip-path:ellipse(94% 31% at 50% -32%)}}
+@media(max-aspect-ratio:3/4){
+ #splash .palm{width:85vw;left:-14%;top:-3%;filter:blur(4px)}
+ #splash .palm.east{right:-44%;bottom:-1%}
+ #splash .product{margin-top:-9dvh}
+ #splash .readout{bottom:11dvh}
+ #splash{background:radial-gradient(ellipse 92% 58% at 47% 45%,#84eccb,#18c7b1 48%,#009991 80%,#007c7c 115%)}
+}
+@media(max-height:500px){
+ #splash .product{width:78dvh;margin-top:-17dvh}
+ #splash .readout{bottom:6dvh;gap:10px}
+ #splash .progressText{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ #splash.out{animation:none!important;opacity:0}
+}
+</style>
 <div id="splash" role="status" aria-live="polite">
- <div class="welcome">
-  <div class="brandIntro"><!--LOGO--></div>
-  <canvas width="720" height="640" aria-hidden="true"></canvas>
-  <div class="meter"><div></div></div>
-  <p>Yuklanmoqda…</p>
+ <div class="light"></div>
+ <div class="near bean"></div><div class="near spring"></div>
+ <svg class="ripple" width="100%" height="100%" aria-hidden="true">
+  <defs><pattern id="tides" width="148" height="74" patternUnits="userSpaceOnUse">
+   <g fill="none" stroke="currentColor" stroke-width="1.4">
+    <path id="shell" d="M0 74a74 74 0 0 1 148 0m-9 0a65 65 0 0 0-130 0m9 0a56 56 0 0 1 112 0m-9 0a47 47 0 0 0-94 0m9 0a38 38 0 0 1 76 0m-9 0a29 29 0 0 0-58 0m9 0a20 20 0 1 1 40 0m-9 0a11 11 0 1 0-22 0"/>
+   </g>
+  </pattern></defs>
+  <rect width="100%" height="100%" fill="url(#tides)"/>
+ </svg>
+ <div class="product">
+  <div class="cast"></div>
+  <canvas width="1" height="1" aria-hidden="true"></canvas><div class="still"></div>
+  <svg class="marks" viewBox="0 0 600 600" aria-hidden="true">
+   <path d="M142 168Q143 188 159 189Q144 191 142 210Q140 191 125 189Q140 187 142 168"/>
+   <path d="M164 149Q166 161 175 161Q166 162 164 174Q163 162 153 161Q163 159 164 149"/>
+   <path d="M489 366Q491 387 507 388Q491 390 489 410Q487 390 471 388Q487 385 489 366"/>
+   <path fill="none" stroke="currentColor" stroke-width="6" d="M130 328l-23-12m31-4-13-21m2 56-17 2"/>
+   <path fill="none" stroke="currentColor" stroke-width="6" d="M465 270l16-19m-6 34 26-8m-25 26 16 4"/>
+  </svg>
+ </div>
+ <div class="readout">
+  <div class="progressText"><span>Boul tayyorlanmoqda</span><b aria-hidden="true">0%</b></div>
+  <div class="track"><div class="fill"></div></div>
+  <svg class="fish" aria-hidden="true" viewBox="0 0 36 24">
+   <path d="M14 12 2 3Q-1 12 2 21Z" fill="#ff6858" stroke="#fff7dc" stroke-width="2"/>
+   <path d="M8 12Q21-7 36 12Q21 31 8 12Z" fill="#ff6858" stroke="#fff7dc" stroke-width="2"/>
+   <circle cx="27" cy="11" r="2" fill="#004d50"/>
+  </svg>
   <button hidden onclick="location.reload()">Qayta urinish</button>
  </div>
 </div>
-<style>
-#splash{position:fixed;inset:0;display:grid;place-items:center;z-index:100;background:#fffaef;color:#006965;text-align:center;transition:opacity .28s}
-#splash.out{pointer-events:none;opacity:0}
-#splash .welcome{width:min(92vw,70dvh,415px)}
-.brandIntro svg{width:36%;display:block;margin:auto}
-#splash canvas{display:block;width:100%;margin:-2% auto 3%}
-.meter{width:54%;height:7px;background:#f5e5d7;margin:auto;border-radius:8px;overflow:hidden}
-.meter div{height:100%;width:100%;background:#ff675d;border-radius:8px;transform:scaleX(.04);transform-origin:left;transition:transform .22s}
-#splash p{font-size:16px;margin:13px auto 0}
-#splash button[hidden]{display:none}
-#splash button{background:#006965;color:white;border-radius:30px;margin-top:12px;padding:12px 18px}
-@media(prefers-reduced-motion:reduce){#splash{transition:none}}
-</style>
 <script>
 const splash=(()=>{
- const root=document.querySelector('#splash'),label=root.querySelector('p'),bar=root.querySelector('.meter div');
- const c=root.querySelector('canvas').getContext('2d'),tau=Math.PI*2;
+ /*SCENE*/
+ const root=document.querySelector('#splash'),label=root.querySelector('.progressText span');
+ const fish=root.querySelector('.fish'),fill=root.querySelector('.fill'),counter=root.querySelector('b');
+ const canvas=root.querySelector('canvas');
  const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
- let frame,english=false;
- try{english=JSON.parse(localStorage.getItem('pp-build-3'))?.lang===1}catch{}
- if(english)label.textContent='Loading…';
- function oval(x,y,w,h,color){
-  c.beginPath();c.ellipse(x,y,w,h,0,0,tau);c.fillStyle=color;c.fill()
- }
- function shade(x,y,X,Y,colors){
-  const g=c.createLinearGradient(x,y,X,Y);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g
- }
- // Rotate each diced piece about two axes, then paint its faces from back to front.
- function cube(angle,salmon){
-  const colors=salmon?['#d84222','#ff7041','#ffae73']:['#ea8608','#ffb415','#ffe068'];
-  const a=Math.cos(angle),b=Math.sin(angle),d=Math.cos(angle*.6),e=Math.sin(angle*.6);
-  const points=Array.from({length:8},(_,i)=>{
-   const x=i&1?12:-12,y=i&2?12:-12,z=i&4?12:-12,r=z*a-x*b;
-   return [x*a+z*b,y*d-r*e,y*e+r*d]
-  });
-  const faces=[[0,1,3,2],[4,5,7,6],[0,4,6,2],[1,5,7,3],[0,1,5,4],[2,3,7,6]];
-  const depth=f=>f.reduce((s,k)=>s+points[k][2],0);
-  faces.sort((f,g)=>depth(f)-depth(g)).slice(3).forEach((f,j)=>{
-   c.beginPath();for(const k of f)c.lineTo(points[k][0],points[k][1]);c.closePath();
-   c.fillStyle=shade(-8,-11,9,13,[colors[Math.min(2,j+1)],colors[j],colors[Math.max(0,j-1)]]);
-   c.strokeStyle=colors[j];c.lineJoin='round';c.lineWidth=2;c.fill();c.stroke();
-   if(salmon&&j>0){
-    const [x,y]=points[f[0]],[u,v]=points[f[1]],[m,n]=points[f[2]],[r,s]=points[f[3]];
-    c.strokeStyle='#ffdfb5';c.lineWidth=1.6;c.beginPath();
-    c.moveTo((x+u)/2,(y+v)/2);c.lineTo(.3*r+.7*m,.3*s+.7*n);c.stroke()
-   }
-  })
- }
- function piece(i,a){
-  if(i===0||i===2)return cube(a,i===0);
-  c.rotate(a);
-  if(i===1){
-   oval(0,0,16,10,shade(-4,-10,5,11,['#e4f672','#91be26','#477514']));
-   oval(-4,-5,5,1.4,'#ffffff9f')
-  }else{
-   c.scale(1,.34+.66*Math.abs(Math.cos(a)));oval(0,3,17,17,'#1b6c38');oval(0,0,17,17,'#4e9e38');oval(0,0,14,14,'#cbef88');
-   for(let k=0;k<6;k++){c.rotate(tau/6);oval(7,0,3,1.7,'#fff6cb')}
-  }
- }
- function draw(t){
-  c.setTransform(2,0,0,2,360,0);c.clearRect(-180,0,360,320);
-  const phase=t/410,hit=Math.sin(Math.min(1,(phase%1)*2.6)*Math.PI);
-  oval(0,179,132,123,'#ffe5ce');
-  oval(0,291,86+hit*5,11,'#a74d2725');oval(0,288,66,7,'#853a2830');
-  c.save();c.translate(0,184+hit*5);c.rotate(.032*Math.sin(phase*Math.PI));c.scale(1+.035*hit,1-.05*hit);
-  oval(0,0,100,38,'#fffbef');oval(0,0,94,32,shade(0,-35,0,24,['#d8b899','#fff4d9']));
-  oval(0,10,84,21,'#fffbee');
-  for(let j=0;j<7;j++){
-   c.save();c.translate((j-3)*21,8-Math.sin(j*2)*7);piece(j%4,j*.77);c.restore()
-  }
-  for(let j=0;j<3;j++){
-   const k=Math.floor(phase)+j+1,p=1-(k-phase)*.38;
-   if(p<0)continue;
-   c.save();c.globalAlpha=Math.min(1,p*7);
-   c.translate(Math.sin(k*2.3)*(89-54*p),-164+173*p*p);c.rotate(k+p*3);
-   piece(k%4,k+p*4);c.restore()
-  }
-  c.beginPath();c.moveTo(-100,0);c.bezierCurveTo(-98,50,98,50,100,0);
-  c.lineTo(82,80);c.bezierCurveTo(77,114,-77,114,-82,80);c.closePath();
-  c.fillStyle=shade(-97,0,97,0,['#dc4f44','#ff9182','#ff7063','#df443d']);c.fill();
-  c.save();c.clip();
-  for(let j=0;j<4;j++){
-   c.beginPath();
-   for(let x=-100;x<=100;x++)c.lineTo(x,87+j*6-x*x*.0028+1.8*Math.sin(x*.17));
-   c.strokeStyle=j%2?'#006965':'#fff7de';c.lineWidth=7;c.stroke()
-  }
-  c.restore();
-  c.fillStyle='#005d5f';c.textAlign='center';c.font='25px Lilita, sans-serif';c.fillText('POKE PAL',0,68,120);
-  c.beginPath();c.ellipse(0,0,98,35,0,0,Math.PI);c.lineWidth=5;c.strokeStyle='#fff9e9';c.stroke();
-  c.restore();
-  for(const sign of [-1,1]){
-   c.save();c.translate(sign*119,158+sign*15);c.scale(sign,1);
-   c.strokeStyle='#ff675d';c.lineWidth=5;c.lineCap='round';
-   for(let i=0;i<3;i++){c.rotate(-.55);c.beginPath();c.moveTo(9,0);c.lineTo(18+hit*7,0);c.stroke()}
-   c.restore()
-  }
- }
+ const preview=new URLSearchParams(location.search).has('intro');
  const start=performance.now();
- function animate(now){draw(now-start+166);if(motion)frame=requestAnimationFrame(animate)}
- animate(start);
+ let first=true,english=false;
+ try{
+  english=JSON.parse(localStorage.getItem('pp-build-3'))?.lang===1;
+  first=!sessionStorage.getItem('pp-visited');
+ }catch{}
+ if(english)label.textContent='Preparing your bowl';
+ const palm=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ palm.setAttribute('viewBox','0 0 600 540');palm.setAttribute('class','palm');palm.setAttribute('aria-hidden','true');
+ let leaves='';
+ for(const [a,length] of [[-9,1],[28,.92],[62,.9]]){
+  leaves+='<g transform="rotate('+a+') scale('+length+')" fill="currentColor"><path d="M0 0Q362 14 570 238Q333 33 0 19Z"/>';
+  for(let i=0;i<16;i++){
+   const u=i/17,x=u*640-69*u*u,y=39*u+196*u*u,h=160*(1-u*.7);
+   leaves+='<g transform="translate('+x+' '+y+') rotate('+(u*35)+')"><path d="M0 0Q63 37 87 '+h+'Q44 '+h*.48+' -7 8M0 8Q22 -33 99 '+(-h*.75)+'Q52 '+(-h*.25)+' 18 14"/></g>'
+  }
+  leaves+='</g>'
+ }
+ palm.innerHTML=leaves;root.prepend(palm);
+ const second=palm.cloneNode(true);second.classList.add('east');root.prepend(second);
+ let frame,scene,origin,failed=false,complete=false,leaving=false,total=0,shown=0,last=start,barWidth=fill.clientWidth;
+ function measure(){barWidth=fill.clientWidth}
+ addEventListener('resize',measure);
+ const showcase=preview?6800:first&&motion?1150:0;
+ function close(){
+  if(leaving||!complete)return;
+  leaving=true;
+  cancelAnimationFrame(frame);
+  counter.textContent='100%';fill.style.transform='scaleX(1)';
+  fish.style.transform='translate3d('+barWidth+'px,0,0)';
+  root.classList.add('out');
+  document.body.classList.add('ready');
+  removeEventListener('resize',measure);
+  removeEventListener('keydown',skip);
+  try{sessionStorage.setItem('pp-visited','1')}catch{}
+  setTimeout(()=>{root.remove();scene?.destroy()},motion?440:0);
+ }
+ function skip(e){if(e.key==='Escape'||e.key==='Enter')close()}
+ addEventListener('keydown',skip);root.addEventListener('click',close);
+ function tick(now){
+  if(failed||leaving)return;
+  const age=Math.max(0,now-start),dt=Math.max(0,now-last);last=now;
+  if(scene)scene.draw(Math.max(0,now-origin)*.001);
+  const limit=showcase?Math.min(1,age/showcase):1;
+  const next=Math.min(complete?1:total,limit);
+  shown+= (next-shown)*(1-Math.exp(-dt/62));
+  if(complete&&limit===1)shown=1;
+  const percent=Math.floor(shown*100);
+  if(counter.textContent!==percent+'%')counter.textContent=percent+'%';
+  fill.style.transform='scaleX('+shown+')';
+  fish.style.transform='translate3d('+barWidth*shown+'px,0,0)';
+  if(complete&&limit===1)close();else frame=requestAnimationFrame(tick)
+ }
+ function launch(){
+  if(!motion||leaving||failed||(!first&&!preview&&complete))return;
+  try{
+   scene=makeKitchen(canvas);
+   origin=performance.now();
+   scene?.draw(0);
+   canvas.addEventListener('webglcontextlost',()=>canvas.classList.remove('painted'));
+   document.fonts.ready.then(()=>{if(!leaving)scene?.refresh()})
+  }catch(e){console.warn('Poke Pal preview',e)}
+ }
+ frame=requestAnimationFrame(tick);
+ // Let the first fully branded frame paint before preparing the 3D geometry.
+ requestAnimationFrame(()=>requestAnimationFrame(launch));
  return {
-  progress(n){bar.style.transform='scaleX('+n/7+')'},
-  done(){
-   bar.style.transform='scaleX(1)';root.classList.add('out');
-   setTimeout(()=>{cancelAnimationFrame(frame);root.remove()},motion?300:0)
-  },
+  progress(n){total=n},
+  done(){complete=true;if(!showcase||performance.now()-start>=showcase)close()},
   error(){
-   cancelAnimationFrame(frame);label.textContent=english?'Could not load assets':'Rasmlar yuklanmadi';
+   failed=true;cancelAnimationFrame(frame);scene?.destroy();
+   label.textContent=english?'Could not load assets':'Rasmlar yuklanmadi';
    const b=root.querySelector('button');b.hidden=false;if(english)b.textContent='Retry'
   }
  }

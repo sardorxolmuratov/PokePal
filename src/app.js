@@ -251,7 +251,7 @@ document.addEventListener('click',e=>{
 async function init(){
  translate();await loadImages();shops();update();
  await document.fonts.ready;
- document.body.classList.add('ready');splash.done();
+ splash.done();
 }
 init().catch(err=>{console.error(err);splash.error()});
 

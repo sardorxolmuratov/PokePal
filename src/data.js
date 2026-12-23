@@ -73,13 +73,21 @@ const sum=(key,b)=>lines(b).reduce((a,x)=>a+x[key],0);
 const key=b=>JSON.stringify(b);
 const hasFavorite=()=>favorites.findIndex(b=>key(b)===key(state));
 const createCanvas=(w,h=w)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
-const art={},cuts=new Map();
+const art={},cuts=new Map(),pendingSheets=new Map();
+function loadSheet(name){
+ if(art[name])return Promise.resolve(art[name]);
+ if(!pendingSheets.has(name)){
+  const im=new Image();
+  im.src=images[name];
+  const result=im.decode().then(()=>art[name]=im).finally(()=>pendingSheets.delete(name));
+  pendingSheets.set(name,result);
+ }
+ return pendingSheets.get(name)
+}
 function loadImages(){
+ const initial=['bw','pl','bt','sd'];
  let loaded=0;
- return Promise.all(Object.entries(images).map(([name,url])=>{
-  const im=art[name]=new Image();
-  im.src=url;return im.decode().then(()=>splash.progress(++loaded));
- }));
+ return Promise.all(initial.map(name=>loadSheet(name).then(()=>splash.progress(++loaded/(initial.length+1)))));
 }
 function crop(sheet,box){
  const id=sheet+box.join('-');
