@@ -1,0 +1,6 @@
+/checks/*.png
+/assets/*.png
+*.log
+node_modules/
+.env
+.env.*

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff9ef">
+<title>Poke Pal · Boul tuzish</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+ <div class="wrap mast">
+  <button id="menu" class="round mobile" data-icon="menu" data-label="Menyu|Menu"></button>
+  <button class="logo" data-action="home" aria-label="Poke Pal">
+   <svg viewBox="0 0 146 76" aria-hidden="true">
+    <g transform="rotate(-5 70 38)">
+     <g font-family="Lilita" font-size="42" letter-spacing="-1" stroke="currentColor" stroke-width="2" paint-order="stroke" fill="currentColor" stroke-linejoin="round">
+      <text x="8" y="34" textLength="111" lengthAdjust="spacingAndGlyphs">POKE</text>
+      <text x="9" y="70" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#ff675d" stroke="#ff675d">PAL</text>
+     </g>
+     <path fill="currentColor" d="M96 54q17-19 34-3l10-6q4 9-1 19l-9-6q-19 17-34-4"/>
+     <circle cx="108" cy="53" r="2.6" fill="#fff9ef"/>
+     <path d="M126 21l4-10m2 15 10-5m-16 11 8 1" fill="none" stroke="#ff675d" stroke-width="5" stroke-linecap="round"/>
+    </g>
+   </svg>
+  </button>
+  <nav id="links">
+   <button class="current" data-action="home" data-text="Boul tuzish|Build a bowl"></button>
+   <button data-action="presets" data-text="Tayyor boullar|Signature bowls"></button>
+   <button data-action="saved" data-text="Saqlanganlar|Saved bowls"></button>
+  </nav>
+  <div class="right">
+   <button id="language" class="plain" aria-label="Til / Language"></button>
+   <button id="help" data-action="help" class="plain" data-label="Qanday ishlaydi?|How it works"><i data-icon="help"></i><span data-text="Qanday ishlaydi?|How it works"></span></button>
+  </div>
+ </div>
+</header>
+<main class="wrap" id="builder">
+ <div id="tabs" class="mobile">
+  <button class="active" data-tab="0" data-text="Masalliqlar|Ingredients"></button>
+  <button data-tab="1" data-text="Souslar|Sauces"></button>
+  <button data-tab="2"><span data-text="Qo‘shimcha|Sides"></span> <span class="sideCount"></span></button>
+ </div>
+ <section class="shelf leftShelf active" data-panel="0">
+  <h2 data-text="Masalliqlar|Ingredients"></h2>
+  <div id="ingredients" class="grid"></div>
+ </section>
+ <section id="center">
+  <div class="titles">
+   <h1 id="title"></h1>
+   <p id="tips"></p>
+  </div>
+  <div class="stage">
+   <div id="composition">
+    <svg aria-hidden="true" class="sun" viewBox="0 0 600 540" preserveAspectRatio="none">
+     <path fill="var(--wash)" d="M38 285C30 145 128 41 278 26S558 88 571 241 480 515 303 516C141 517 47 425 38 285"/>
+     <path fill="none" stroke="var(--curve)" stroke-width="3" stroke-linecap="round" d="M100 105C139 57 233 16 332 20M567 174c24 65 22 145-5 195M225 514Q94 488 42 365"/>
+     <path fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" d="m62 198 20 9m-2-39 15 19m-36 42 16-1M504 398l17 11m-33 5 10 19m16-53 17 2"/>
+     <path fill="var(--teal)" d="M156 37q2 20 19 22-17 1-19 23-3-20-19-23 16-2 19-22M120 64q0 13 11 14-11 2-11 15-2-13-12-15 10-1 12-14M543 299q1 19 17 21-16 1-17 21-4-19-16-21 13-2 16-21"/>
+    </svg>
+    <div id="sticks"><i></i><i></i></div>
+    <div id="ground"></div>
+    <div id="dish">
+     <canvas id="bowl" width="1000" height="1185" data-label="Boul|Bowl"></canvas>
+     <div id="target"></div>
+     <div id="land"></div>
+    </div>
+    <button id="like" class="round" data-action="save" data-label="Saqlash|Save bowl" data-icon="heart"></button>
+    <div id="inspect">
+     <svg viewBox="0 0 84 58" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3c-4 19 32 28 32 14 0-10-28 2-14 19Q35 52 74 42M60 34l17 7-10 13"/></svg>
+     <button class="round" data-view="0" data-label="360° ko‘rish|360° view"><i data-icon="spin"></i>360°</button>
+    </div>
+    <div id="sideDrop"></div>
+   </div>
+  </div>
+  <div class="actions">
+   <button id="undo" disabled data-icon="undo" data-label="Ortga|Undo"></button>
+   <button id="mix" data-action="mix"><i data-icon="mix"></i><span data-text="Miks|Mix"></span></button>
+   <button id="color"><i class="wheel"></i>Color</button>
+   <button id="reset"><i data-icon="trash"></i><span data-text="Tozalash|Clear"></span></button>
+  </div>
+ </section>
+ <aside class="rightShelf">
+  <section class="shelf" data-panel="1">
+   <h2 data-text="Souslar|Sauces"></h2>
+   <div id="sauces" class="grid"></div>
+  </section>
+  <section class="shelf" data-panel="2">
+   <h2><span data-text="Qo‘shimchalar|Sides"></span><small class="sideCount"></small></h2>
+   <div id="sides" class="grid"></div>
+  </section>
+ </aside>
+</main>
+<footer>
+ <div class="wrap foot">
+  <button class="summary" data-action="summary">
+   <i class="bag" data-icon="bag"></i><span id="count"></span>
+   <span class="meta"><strong data-text="Mening boulim|My bowl"></strong><span id="summaryText"></span></span><i data-icon="up"></i>
+  </button>
+  <div id="units"></div>
+  <div class="total"><span data-text="Jami|Total"></span><strong id="total"></strong></div>
+  <button id="order" class="cta" data-action="order"><span data-text="Buyurtma berish|Review order"></span><span class="short" data-text="Buyurtma|Review"></span><i data-icon="next"></i></button>
+ </div>
+</footer>
+<dialog id="panel"><div class="panelTop"><h2 id="panelTitle"></h2><button class="round" data-action="close" data-icon="x" data-label="Yopish|Close"></button></div><div id="content"></div></dialog>
+<dialog id="viewer">
+ <div id="viewScreen">
+ <div class="viewTop wrap"><h2 id="viewTitle"></h2><button id="closeView" class="round" data-icon="x" data-label="Yopish|Close"></button></div>
+ <div id="orbit"><div id="loading"></div></div>
+ <div class="viewControl">
+  <div class="viewTools">
+   <button id="minus" data-icon="minus" data-label="Kichraytirish|Zoom out"></button>
+   <span id="zoom"></span>
+   <button id="plus" data-icon="plus" data-label="Kattalashtirish|Zoom in"></button>
+   <button id="rotate" data-icon="spin" data-label="Aylantirish|Spin"></button>
+   <button id="full" data-icon="expand" data-label="To‘liq ekran|Full screen"></button>
+  </div>
+  <div id="viewChoices"></div>
+ </div>
+ </div>
+</dialog>
+<div id="message" role="status" aria-live="polite"></div>
+<div id="held"></div>
+<!--LICENSE-->
+<script type="text/plain" id="three">/*THREE*/</script>
+<script>
+'use strict';
+const images=/*IMAGES*/;
+/*JS*/
+</script>
+</body>
+</html>
